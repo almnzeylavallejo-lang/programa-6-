@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Días hasta tu cumpleaños</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        h1 {
+            color: #333;
+        }
+        #resultados {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h1>Días hasta tu cumpleaños</h1>
+    <p>Selecciona tu fecha de cumpleaños:</p>
+    <input type="date" id="cumple" />
+    <button onclick="diasParaCumple()">Calcular días</button>
+
+    <div id="resultados"></div>
+
+    <script>
+        function diasParaCumple() {
+            const inputFecha = document.getElementById('cumple').value;
+            if (!inputFecha) {
+                alert("Por favor, selecciona una fecha de cumpleaños.");
+                return;
+            }
+
+            const hoy = new Date();
+            const fechaCumple = new Date(inputFecha);
+            let proximoCumple = new Date(hoy.getFullYear(), fechaCumple.getMonth(), fechaCumple.getDate());
+
+            // Si el cumpleaños de este año ya pasó, usamos el del siguiente año
+            if (proximoCumple < hoy) {
+                proximoCumple.setFullYear(proximoCumple.getFullYear() + 1);
+            }
+
+            // Calcular diferencia en milisegundos y convertir a días
+            const diferenciaMs = proximoCumple - hoy;
+            const diasFaltantes = Math.ceil(diferenciaMs / (1000 * 60 * 60 * 24));
+
+            const resultadosDiv = document.getElementById('resultados');
+            resultadosDiv.innerHTML = `<p>Faltan <strong>${diasFaltantes}</strong> días para tu próximo cumpleaños.</p>`;
+        }
+    </script>
+</body>
+</html>
